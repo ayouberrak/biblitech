@@ -1,0 +1,518 @@
+/* Styles pour la page de détails du livre */
+.book-details .container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding: 20px;
+    /* Add subtle animation on load */
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInScaleUp 0.6s ease-out forwards;
+}
+
+@keyframes fadeInScaleUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.book-details .book-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.book-details .book-header h1 {
+    font-size: 2.8em;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.book-details .book-header .author {
+    font-size: 1.4em;
+    color: var(--text-color-light);
+    margin-bottom: 5px;
+}
+
+.book-details .book-header .category {
+    font-size: 1.2em;
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+.book-details .book-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.book-details .book-cover-details {
+    flex: 0 0 auto;
+    width: 300px;
+    height: 450px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    background-color: var(--card-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Add hover effect */
+    transition: transform 0.3s ease-in-out;
+}
+
+.book-details .book-cover-details:hover {
+    transform: scale(1.03);
+}
+
+.book-details .book-cover-details img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.book-details .no-cover-large {
+    width: 100%;
+    height: 100%;
+    background-color: var(--light-bg);
+    color: var(--text-color-light);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 2em;
+    text-align: center;
+}
+
+.book-details .no-cover-large i {
+    font-size: 3em;
+    margin-bottom: 10px;
+}
+
+.book-details .book-info {
+    flex: 1;
+    min-width: 300px;
+}
+
+.book-details .book-info .description {
+    font-size: 1.1em;
+    line-height: 1.8;
+    color: var(--text-color);
+    margin-bottom: 30px;
+    text-align: justify;
+}
+
+.book-details-meta {
+    margin-top: 20px;
+    margin-bottom: 30px;
+    padding: 15px;
+    background-color: var(--light-bg);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.book-details-meta p {
+    font-size: 1em;
+    color: var(--text-color-light);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.book-details-meta p:last-child {
+    margin-bottom: 0;
+}
+
+.book-details-meta p i {
+    margin-right: 10px;
+    color: var(--primary-color);
+    font-size: 1.1em;
+}
+
+/* Styles for the Download Button */
+.book-details .download-btn {
+    display: inline-block;
+    background-color: #28a745; /* Green color for download */
+    color: white;
+    padding: 15px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.2em;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(40, 167, 69, 0.2);
+    margin-top: 20px; /* Add some space above the button */
+}
+
+.book-details .download-btn:hover {
+    background-color: #218838; /* Darker green on hover */
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(40, 167, 69, 0.3);
+}
+
+.book-details .download-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 10px rgba(40, 167, 69, 0.2);
+}
+
+.book-details .download-btn i {
+    margin-right: 10px;
+    font-size: 1.3em;
+}
+
+/* Styles pour les commentaires */
+.comments-section {
+    width: 100%;
+    margin-top: 40px;
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    animation: slideInUp 0.7s ease-out forwards;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.comments-section h2 {
+    font-size: 2.2em;
+    color: var(--primary-color);
+    margin-bottom: 25px;
+    text-align: center;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.comments-section h2::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background-color: var(--accent-color);
+    border-radius: 5px;
+}
+
+.comments-section .comment-form textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 1em;
+    resize: vertical;
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.comments-section .comment-form textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+    outline: none;
+}
+
+.comments-section .comment-form button {
+    background-color: #00532a;
+    color: #ffffff;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.comments-section .comment-form button:hover {
+    background-color: #003f1f;
+    transform: translateY(-2px);
+}
+
+.comments-list {
+    margin-top: 30px;
+}
+
+.comments-list .comment {
+    background-color: var(--light-bg);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.comments-list .comment:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.comments-list .comment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    flex-wrap: wrap; /* Allow items to wrap on smaller screens */
+}
+
+.comments-list .comment-header .username {
+    font-weight: bold;
+    color: var(--primary-color);
+    font-size: 1.1em;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.comments-list .comment-header .date {
+    font-size: 0.9em;
+    color: var(--text-color-light);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.comments-list .comment p {
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.delete-comment-form {
+    margin-left: auto; /* Push the delete button to the right */
+}
+
+.delete-comment-btn {
+    background-color: #dc3545; /* Red color for delete */
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.delete-comment-btn:hover {
+    background-color: #c82333;
+    transform: translateY(-1px);
+}
+
+/* Styles pour les livres similaires (reprise des styles du catalogue) */
+.similar-books {
+    width: 100%;
+    margin-top: 40px;
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.similar-books h2 {
+    font-size: 2em;
+    color: var(--primary-color);
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.similar-books .books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 25px;
+    justify-content: center;
+}
+
+.book-card {
+    background-color: var(--light-bg);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.book-card .book-cover {
+    width: 100%;
+    height: 250px; /* Hauteur fixe pour les couvertures */
+    overflow: hidden;
+    position: relative;
+    background-color: var(--dark-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.book-card .book-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.book-card:hover .book-cover img {
+    transform: scale(1.05);
+}
+
+.book-card .no-cover {
+    width: 100%;
+    height: 100%;
+    background-color: var(--light-bg);
+    color: var(--text-color-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3em;
+}
+
+.book-card .book-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.book-card:hover .book-overlay {
+    opacity: 1;
+}
+
+.book-card .btn-view {
+    background-color: var(--accent-color);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.book-card .btn-view:hover {
+    background-color: var(--accent-color-dark);
+}
+
+.book-card .btn-view i {
+    margin-right: 8px;
+}
+
+.book-card .book-info {
+    padding: 15px;
+    text-align: center;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.book-card .book-info h3 {
+    font-size: 1.3em;
+    color: var(--primary-color);
+    margin-bottom: 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.book-card .book-info .author {
+    font-size: 0.95em;
+    color: var(--text-color-light);
+    margin-bottom: 10px;
+}
+
+.book-card .book-info .author i {
+    margin-right: 5px;
+    color: var(--accent-color);
+}
+
+.book-card .book-meta {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-top: 10px;
+    font-size: 0.9em;
+    color: var(--text-color-light);
+}
+
+.book-card .book-meta span {
+    display: flex;
+    align-items: center;
+}
+
+.book-card .book-meta i {
+    margin-right: 5px;
+    color: var(--accent-color);
+}
+
+/* Responsive adjustments for book details page */
+@media (max-width: 768px) {
+    .book-details .book-content {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .book-details .book-cover-details {
+        width: 80%;
+        height: 400px;
+    }
+
+    .book-details .book-info {
+        min-width: unset;
+        width: 100%;
+    }
+
+    .similar-books .books-grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .book-details .book-header h1 {
+        font-size: 2em;
+    }
+
+    .book-details .book-header .author {
+        font-size: 1.1em;
+    }
+
+    .book-details .book-cover-details {
+        width: 95%;
+        height: 350px;
+    }
+
+    .comments-section h2,
+    .similar-books h2 {
+        font-size: 1.5em;
+    }
+
+    .book-card .book-info h3 {
+        font-size: 1.1em;
+    }
+}

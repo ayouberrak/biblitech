@@ -1,0 +1,201 @@
+/* Styles pour les pages de connexion et d'inscription */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(to right, #ece9e6, #ffffff); /* Light gradient background */
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+}
+
+.container {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 15px; /* Plus grand rayon de bordure */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Ombre plus douce et plus prononcée */
+    width: 100%;
+    max-width: 400px; /* Largeur maximale pour le formulaire */
+    text-align: center;
+    animation: fadeIn 1s ease-in-out; /* Animation d'apparition */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.container h2 {
+    margin-bottom: 30px;
+    color: #333;
+    font-size: 2.2em; /* Taille de police légèrement plus grande */
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #555;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%; /* Utiliser 100% et gérer le padding */
+    padding: 12px 15px; /* Padding ajusté */
+    border: 1px solid #ddd;
+    border-radius: 8px; /* Rayon de bordure plus grand */
+    font-size: 1em;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease; /* Transitions pour focus */
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+    border-color: #007bff; /* Couleur de bordure au focus */
+    box-shadow: 0 0 8px rgba(0, 123, 255, 0.2); /* Ombre au focus */
+    outline: none;
+}
+
+button[type="submit"] {
+    background-color: #007bff; /* Couleur principale pour le bouton */
+    color: white;
+    padding: 12px 25px; /* Padding ajusté */
+    border: none;
+    border-radius: 8px; /* Rayon de bordure plus grand */
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    width: 100%;
+    margin-top: 20px; /* Marge supérieure */
+    transition: background-color 0.3s ease, transform 0.2s ease; /* Transitions pour hover */
+}
+
+button[type="submit"]:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px); /* Effet de soulèvement */
+}
+
+p.error {
+    color: #dc3545;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.container p {
+    margin-top: 20px;
+    color: #666;
+}
+
+.container p a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.container p a:hover {
+    text-decoration: underline;
+}
+
+/* Styles pour les boutons de connexion sociale */
+.social-login {
+    margin-top: 30px; /* Marge supérieure ajustée */
+    border-top: 1px solid #eee;
+    padding-top: 20px; /* Padding ajusté */
+}
+
+.social-login p {
+    margin-bottom: 15px;
+    color: #777;
+}
+
+.social-buttons {
+    display: flex;
+    justify-content: space-around; /* Espacement uniforme */
+    gap: 15px; /* Espacement entre les boutons */
+}
+
+.social-button {
+    display: inline-flex; /* Utiliser inline-flex pour aligner icône et texte */
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    border-radius: 8px; /* Rayon de bordure plus grand */
+    font-size: 1em;
+    cursor: pointer;
+    text-decoration: none;
+    color: white;
+    flex-grow: 1; /* Permet aux boutons de prendre l'espace disponible */
+    transition: transform 0.2s ease, box-shadow 0.2s ease; /* Transitions pour hover */
+}
+
+.social-button i {
+    margin-right: 10px;
+    font-size: 1.2em;
+}
+
+.social-button.google {
+    background-color: #dd4b39;
+}
+
+.social-button.google:hover {
+    background-color: #c23321;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.social-button.facebook {
+    background-color: #3b5998;
+}
+
+.social-button.facebook:hover {
+    background-color: #2d4373;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Styles pour l'icône de visibilité du mot de passe */
+.password-input-container {
+    position: relative;
+    width: 100%;
+}
+
+.password-input-container input {
+    padding-right: 40px; /* Espace pour l'icône */
+}
+
+.password-toggle {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #999;
+    font-size: 1.1em;
+    transition: color 0.2s ease;
+}
+
+.password-toggle:hover {
+    color: #333;
+}
+
+/* Ajustements responsives */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+        margin: 20px;
+    }
+
+    .social-buttons {
+        flex-direction: column;
+    }
+
+    .social-button {
+        margin-bottom: 10px;
+    }
+}
